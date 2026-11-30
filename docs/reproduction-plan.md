@@ -1,11 +1,12 @@
 # Reproduction Plan — Hybrid Pthreads-MPI Deduplication Testbed
 
 **Status: implemented.** This directory holds the planning record; the reader-facing method is
-**Appendix D, "Reproduction Method", pp. 159–179** of the manuscript, which prints the setup and
-campaign commands, the acceptance criteria and the source listings. The manuscript is 197 pages:
-body to p. 129, references pp. 130–141, appendices A–E at pp. 142–254 (A Definition of Terms
-142–146, B Raw Experimental Data 147–156, C Calendar of Events 157–158, D Reproduction Method
-159–179, E Experimental Matrix, Statistics, and Testbed Record 180–183).
+**Appendix D, "Reproduction Method", pp. 152–173** of the manuscript, which prints the setup and
+campaign commands, the acceptance criteria and the source listings. The manuscript is 194 pages:
+body to p. 129, references pp. 130–141, appendices A–H at pp. 142–181 (A Definition of Terms
+142–146, B Aggregated Experimental Data 147–151, D Reproduction Method 152–173, E Per-Cell Dispersion
+174–175, F Experimental Matrix, Statistics, and Testbed Record 176–179, G Resource Person 180,
+H Curriculum Vitae 181).
 
 The campaign this plan serves: **five dataset sizes** (100 MB, 500 MB, 1 GB, 3 GB, 5 GB), **two
 engines** (`v2.3.0` centralized, `v4.1.0` decentralized), **five families** (sequential, MPI-only,
@@ -185,7 +186,7 @@ Run these before any analysis; each is a cheap falsification test the thesis its
    cells and 2,460 runs; the reduced two-node variant reproduces the ordering but not the absolute
    rates and is labelled indicative.
 2. **Where it lives in the thesis:** a new appendix after Appendix C, which became **Appendix D
-   (Reproduction Method, pp. 159–179)** in the renumbered A–E structure. Chapter 4 stays about
+   (Reproduction Method, pp. 152–173)** in the A–H structure. Chapter 4 stays about
    design; the resource-person page moved to the front matter and the CV left the bound volume.
 3. **What is shipped vs regenerated:** seeds, generator and checksums ship; canonical corpora and
    the object payloads do not, since they regenerate from the seeds.
@@ -235,7 +236,7 @@ A reproduction counts as successful when:
 - **Campaign:** about 41 hours of wall clock (the thesis records 40.9 h), resumable.
 - **Analysis:** minutes with the published scripts.
 
-**Deliverables, as delivered:** the method is **Appendix D** of the manuscript (pp. 159–179), with
+**Deliverables, as delivered:** the method is **Appendix D** of the manuscript (pp. 152–173), with
 D.10 listing the commands and scripts and D.11 naming the source package; the deposit it
 describes carries `scripts/`, `benchmarks_script/`, `dedup-engine/`, the compose files, the ledger
 and `Thesis-Final/scripts/`. A separate `REPRODUCTION.md` at the repository root was not written:

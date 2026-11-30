@@ -1,8 +1,8 @@
 # dedup-reproduction
 
 Everything needed to rebuild, check and read the campaign reported in *A Hybrid Pthreads-MPI
-Framework for Optimizing Data Deduplication in a Cloud Storage System* — and the manuscript that
-reports it — in one repository.
+Framework for Optimizing Data Deduplication in a Cloud Storage System*. The manuscript that reports
+it is kept in its own repository; this one does not carry a copy.
 
 Two engines are compared on the same bytes, on the same four machines, over the same link: a
 centralized engine (`v2.3.0`) and a decentralized one (`v4.1.0`), each usable sequentially, with MPI
@@ -22,10 +22,11 @@ holds the files those stages name, plus the sources that print the results.
 | `store/` | Optional MinIO/S3-compatible staging stack (`docker-compose*.yml`), the object-store class the testbed emulates (D.5). |
 | `analysis/` | `verify_ledger.py`, the five acceptance checks of D.7, and the reference-verification script. |
 | `ledger/` | `runs.csv` — every run of the campaign, 2,460 rows (D.6, D.7). |
-| `Thesis-Final/` | The manuscript: Typst sources in reading order, the build scripts (`scripts/build_dataset.py`, `build_figures.py`, `build_diagrams.py`, `build_all.py`), the aggregated tables (`thesis-data/`, 24 CSVs: 22 table grids plus the ledger and the reference-verification record), the chart sources (`chapter/06/figures/*.png` with the script that draws them), the diagram sources (`chapter/**/diagrams/*.dot` with their rendered SVGs), and the bibliography (`references.yml`). |
 | `docs/` | Provenance: `reproduction-plan.md`, the ten dated working notes, the adviser's comments, and the compliance matrix (`compliance_matrix.typ`, which compiles with `typst`) that maps each requirement to the section answering it. |
 
-`README.md` inside `Thesis-Final/` documents that tree in detail.
+The manuscript itself (Typst sources in reading order, the build scripts, the aggregated tables in
+`thesis-data/`, the chart and diagram sources, and the bibliography) lives in its own repository,
+`Thesis-Final`. Its `README.md` documents that tree in detail.
 
 Every credential in this repository is a placeholder (`CHANGEME`, `change-me`, or a required
 environment variable). The campaign's own `.env` is not published.
@@ -38,7 +39,7 @@ environment variable). The campaign's own `.env` is not published.
   corpora stay out of the repository: they are measurement output, they would dominate a clone, and
   some dataset partitions approach GitHub's 100 MB per-file limit. `ledger/runs.csv` is the committed
   extract — one row per run — and every table and chart in the thesis is derived from it or from the
-  aggregated CSVs in `Thesis-Final/thesis-data/`. To obtain the raw tree, ask the author; to regenerate
+  aggregated CSVs in the manuscript's `thesis-data/`. To obtain the raw tree, ask the author; to regenerate
   it, rerun the campaign (`harness/benchmark run`) with the seeds in `harness/lib/dataset.py`.
 - **The testbed's working application.** The dashboard that drove the campaign during development
   (a Node front end, a Python backend and their dependencies) is not part of the reproduction; the
@@ -51,14 +52,14 @@ environment variable). The campaign's own `.env` is not published.
 
 ## Rebuild the manuscript
 
-Needs `typst` (0.13 or newer), `pdftotext` only for the checks:
+Needs `typst` (0.13 or newer), `pdftotext` only for the checks. From the root of a checkout of the
+manuscript repository:
 
 ```bash
-cd Thesis-Final
 typst compile Hybrid-Pthreads-MPI-Framework-for-Optimizing-Data-Deduplication-in-a-Cloud-Storage-System.typ out.pdf
 ```
 
-The build is clean: zero errors, zero warnings, 197 pages. Nothing is fetched from the network; every
+The build is clean: zero errors, zero warnings, 194 pages. Appendix starts, physical page then printed folio: A 155/142, B 160/147, D 165/152, E 187/174, F 189/176, G 193/180, H 194/181. Nothing is fetched from the network; every
 figure the text includes is committed.
 
 ## Regenerate the charts
@@ -67,22 +68,25 @@ The charts are drawn from the committed ledger, so this works from a fresh clone
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r Thesis-Final/scripts/requirements.txt
-python3 Thesis-Final/scripts/build_figures.py     # the 8 Chapter 6 charts, PNG
-python3 Thesis-Final/scripts/build_diagrams.py    # the 14 Graphviz diagrams, SVG (needs `dot`)
+pip install -r scripts/requirements.txt
+python3 scripts/build_figures.py     # the 8 Chapter 6 charts, PNG
+python3 scripts/build_diagrams.py    # the 14 Graphviz diagrams, SVG (needs `dot`)
 ```
 
-`build_figures.py` reads `Thesis-Final/thesis-data/runs.csv`, the same file as `ledger/runs.csv`.
-`build_diagrams.py` compiles the authored `.dot` sources under `Thesis-Final/chapter/**/diagrams/`.
+Run these from the root of the manuscript checkout. `build_figures.py` reads
+`thesis-data/runs.csv`, the same file as `ledger/runs.csv`; `build_diagrams.py` compiles the
+authored `.dot` sources under `chapter/**/diagrams/`. The copies of these scripts in `analysis/`
+resolve the same paths relative to a `Thesis-Final/` directory beneath this repository, so they
+expect the manuscript checked out there.
 
 ## Rebuild the aggregated tables
 
 Needs the raw run tree, which is not in this repository:
 
 ```bash
-# with ../data/ present (see "What is not here")
-python3 Thesis-Final/scripts/build_dataset.py     # runs.csv + 30 table CSVs in thesis-data/
-python3 Thesis-Final/scripts/build_all.py        # everything above, then all checks
+# with ../data/ present (see "What is not here"), from the manuscript checkout
+python3 scripts/build_dataset.py     # runs.csv + 30 table CSVs in thesis-data/
+python3 scripts/build_all.py         # everything above, then all checks
 ```
 
 ## Check a result tree
