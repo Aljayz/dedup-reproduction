@@ -22,8 +22,8 @@ holds the files those stages name, plus the sources that print the results.
 | `store/` | Optional MinIO/S3-compatible staging stack (`docker-compose*.yml`), the object-store class the testbed emulates (D.5). |
 | `analysis/` | `verify_ledger.py`, the five acceptance checks of D.7, and the reference-verification script. |
 | `ledger/` | `runs.csv` — every run of the campaign, 2,460 rows (D.6, D.7). |
-| `Thesis-Final/` | The manuscript: Typst sources in reading order, the build scripts (`scripts/build_dataset.py`, `build_figures.py`, `build_diagrams.py`, `build_all.py`), the aggregated tables (`thesis-data/`, 30 CSVs), the chart sources (`chapter/06/figures/*.png` with the script that draws them), the diagram sources (`chapter/**/diagrams/*.dot` with their rendered SVGs), and the bibliography (`references.yml`). |
-| `docs/` | Provenance: `reproduction-plan.md`, the eleven dated working notes, the adviser's comments and the compliance matrix that maps each requirement to the section answering it. |
+| `Thesis-Final/` | The manuscript: Typst sources in reading order, the build scripts (`scripts/build_dataset.py`, `build_figures.py`, `build_diagrams.py`, `build_all.py`), the aggregated tables (`thesis-data/`, 24 CSVs: 22 table grids plus the ledger and the reference-verification record), the chart sources (`chapter/06/figures/*.png` with the script that draws them), the diagram sources (`chapter/**/diagrams/*.dot` with their rendered SVGs), and the bibliography (`references.yml`). |
+| `docs/` | Provenance: `reproduction-plan.md`, the ten dated working notes, the adviser's comments, and the compliance matrix (`compliance_matrix.typ`, which compiles with `typst`) that maps each requirement to the section answering it. |
 
 `README.md` inside `Thesis-Final/` documents that tree in detail.
 
