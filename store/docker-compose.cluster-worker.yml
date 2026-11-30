@@ -1,0 +1,108 @@
+# ==============================================================================
+# DedupCloud: Cluster Worker (Compute Plane)
+# ==============================================================================
+# Deploy on worker nodes (Server 6, 8, 14).
+# Provides: MinIO storage (erasure coding), MPI runtime, Telegraf telemetry.
+#
+# Usage:
+#   docker compose -f docker-compose.cluster-worker.yml up -d
+# ==============================================================================
+
+networks:
+  dedup-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.22.0.0/24
+
+services:
+  # ========== MINIO (Distributed Erasure Coding Storage) ==========
+  # Each worker contributes 2 data directories to the distributed pool.
+  # The pool spans all 6 nodes (3 orchestrators + 3 workers).
+  minio:
+    image: minio/minio:latest
+    container_name: dedup_minio
+    env_file:
+      - .env
+    command: >
+      server http://minio{1...6}/data{1...2} --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_VOLUMES: "http://minio{1...6}/data{1...2}"
+      MINIO_OPTS: "--erasure-set 6"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./minio/data1:/data1
+      - ./minio/data2:/data2
+    networks:
+      host: true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    pid: host
+    cap_add:
+      - SYS_NICE
+
+  # ========== MPI RUNTIME CONTAINER ==========
+  # Provides OpenMPI environment for the dedup engine.
+  # The engine binary is mounted from /app/dedup-engine on the host.
+  mpi-runtime:
+    image: ubuntu:22.04
+    container_name: dedup_mpi_runtime
+    env_file:
+      - .env
+    command: >
+      bash -c "
+        apt-get update -qq &&
+        apt-get install -y -qq openmpi-bin libopenmpi-dev libssl-dev wget curl > /dev/null &&
+        echo 'MPI runtime ready' &&
+        tail -f /dev/null
+      "
+    volumes:
+      - /app/dedup-engine:/app/dedup-engine:ro
+      - /data/uploads:/data/uploads
+      - ./id_ed25519:/root/.ssh/id_ed25519:ro
+      - ./id_rsa:/root/.ssh/id_rsa:ro
+    networks:
+      host: true
+    pid: host
+    privileged: true
+    restart: unless-stopped
+
+  # ========== TELEGRAF (System Telemetry) ==========
+  telegraf:
+    image: telegraf:latest
+    container_name: telegraf
+    env_file:
+      - .env
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    networks:
+      host: true
+    pid: host
+    restart: unless-stopped
+
+  # ========== NODE EXPORTER (Prometheus Metrics) ==========
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node_exporter
+    command:
+      - '--path.rootfs=/host'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    networks:
+      host: true
+    pid: host
+    restart: unless-stopped

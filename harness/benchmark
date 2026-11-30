@@ -1,0 +1,18 @@
+#!/bin/bash
+# Fair Benchmark Suite — Shell Entry Point
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR"
+
+if [ ! -f .venv/bin/activate ]; then
+    python3 -m venv .venv
+fi
+
+source .venv/bin/activate
+
+if ! python3 -c "import prompt_toolkit" 2>/dev/null; then
+    pip3 install -q prompt_toolkit
+fi
+
+exec python3 run.py "$@"
