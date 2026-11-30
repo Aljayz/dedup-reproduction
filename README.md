@@ -1,85 +1,105 @@
-# Reproduction package — Hybrid Pthreads-MPI deduplication testbed
+# dedup-reproduction
 
-Everything needed to rebuild the campaign reported in *A Hybrid Pthreads-MPI Framework for
-Optimizing Data Deduplication in a Cloud Storage System* is collected in this directory, so that a
-reader can download one archive and start instead of retyping listings from the appendix.
+Everything needed to rebuild, check and read the campaign reported in *A Hybrid Pthreads-MPI
+Framework for Optimizing Data Deduplication in a Cloud Storage System* — and the manuscript that
+reports it — in one repository.
 
-The thesis describes the method in **Appendix D, "Reproduction Method"** (D.3 node and network
-rebuild, D.4 toolchain and engine builds, D.5 staging, D.6 campaign execution, D.7 ledger
-verification, D.8 acceptance criteria). This directory holds the files those sections name.
-
-- Repository: <https://github.com/Aljayz/dedup-reproduction> (this directory is its root)
-- Manuscript: `Thesis-Final/` in the accompanying archive `thesis-final-revision`, not in this repository
-
----
-
-## Layout
-
-| Directory | Contents | Appendix D |
-|---|---|---|
-| `cluster/` | `copy-sshkey.sh`, `utils.sh`, `check-cluster-trust.sh`, `install-cluster-dependencies.sh` — key distribution, address lists, trust check, package installation | D.3 |
-| `engine/` | `dedup_engine-v2.3.0.cpp` (centralized), `dedup_engine-v4.1.0.cpp` (decentralized) and the one `Makefile` that builds either | D.4 |
-| `harness/` | `benchmark` launcher, `run.py`, `lib/` (dataset generator, launch line, run loop, ledger, CLI, interactive TUI), `tests/` | D.5–D.7 |
-| `store/` | Optional MinIO/S3-compatible staging stack (`docker-compose.yml`, cluster core and worker variants) | D.5 |
-| `analysis/` | `build_dataset.py`, `build_figures.py`, `build_diagrams.py`, `build_all.py`, `verify_ledger.py`, `verify_references.py` — the scripts that derive every table and figure from the ledger | D.7 |
-| `ledger/` | `runs.csv` — the campaign ledger, one row per run, 2,460 rows | D.6, D.7 |
-| `.env.nodes` | The node map the harness reads at import: one `SERVER<n>_IP` line per machine | D.3 |
-| `.env.example` | The keys the cluster scripts read; copy to `.env` and fill in | D.3 |
+Two engines are compared on the same bytes, on the same four machines, over the same link: a
+centralized engine (`v2.3.0`) and a decentralized one (`v4.1.0`), each usable sequentially, with MPI
+only, and hybrid. The campaign holds 2,460 runs, 1,230 paired cells, five dataset sizes from 100 MB to
+5 GB, three replicates per cell. The thesis method appendix (D) explains each stage; this repository
+holds the files those stages name, plus the sources that print the results.
 
 ---
 
-## Quick start
+## What is here
 
-1. **Nodes.** Four machines on one isolated subnet, static addresses, hostnames matching
-   `.env.nodes`. Copy `.env.example` to `.env` and fill in the addresses and credentials.
-2. **Trust.** Fill the password map at the top of `cluster/copy-sshkey.sh`, then
-   `./cluster/copy-sshkey.sh && ./cluster/check-cluster-trust.sh`.
-3. **Toolchain.** `cluster/install-cluster-dependencies.sh`, or install by hand the packages listed
-   in Appendix D.3.
-4. **Engines.**
-   ```bash
-   cd engine
-   make clean && make SRC=dedup_engine-v2.3.0.cpp
-   install -D -m 755 dedup_engine /home/server1/Dedup-Thesis/dedup-engine/dedup_engine
-   make clean && make SRC=dedup_engine-v4.1.0.cpp
-   install -D -m 755 dedup_engine /data/dedup_engine_v41
-   ```
-5. **Stage and run.**
-   ```bash
-   cd ../harness
-   ./benchmark paths          # where results and checkpoints go
-   ./benchmark preflight      # node reachability, free space, both binaries, generator determinism
-   ./benchmark run            # the campaign; resumable
-   ./benchmark status         # progress from the checkpoint
-   ```
-   `./benchmark` with no subcommand opens the interactive terminal front end.
-6. **Verify.** `../analysis/verify_ledger.py --data <result tree>` runs the five checks of
-   Appendix D.7 and exits non-zero on any disagreement.
+| Path | Contents |
+|---|---|
+| `cluster/` | Key distribution, address lists, trust check and package installation for the four nodes (method D.3). |
+| `engine/` | Both engine sources (`dedup_engine-v2.3.0.cpp`, `dedup_engine-v4.1.0.cpp`) and the one `Makefile` that builds either (D.4). |
+| `harness/` | The benchmark harness: `benchmark` launcher, `run.py`, `lib/` with the dataset generator, launch line, run loop, ledger writer, CLI and the interactive terminal front end, plus `tests/` (D.5–D.7). |
+| `store/` | Optional MinIO/S3-compatible staging stack (`docker-compose*.yml`), the object-store class the testbed emulates (D.5). |
+| `analysis/` | `verify_ledger.py`, the five acceptance checks of D.7, and the reference-verification script. |
+| `ledger/` | `runs.csv` — every run of the campaign, 2,460 rows (D.6, D.7). |
+| `Thesis-Final/` | The manuscript: Typst sources in reading order, the build scripts (`scripts/build_dataset.py`, `build_figures.py`, `build_diagrams.py`, `build_all.py`), the aggregated tables (`thesis-data/`, 30 CSVs), the chart sources (`chapter/06/figures/*.png` with the script that draws them), the diagram sources (`chapter/**/diagrams/*.dot` with their rendered SVGs), and the bibliography (`references.yml`). |
+| `docs/` | Provenance: `reproduction-plan.md`, the eleven dated working notes, the adviser's comments and the compliance matrix that maps each requirement to the section answering it. |
 
-The harness creates its own `.venv` on first launch and needs only the standard library plus
-`prompt_toolkit`.
+`README.md` inside `Thesis-Final/` documents that tree in detail.
+
+Every credential in this repository is a placeholder (`CHANGEME`, `change-me`, or a required
+environment variable). The campaign's own `.env` is not published.
 
 ---
 
-## Regenerating the tables and figures
+## What is not here
 
-`analysis/` assumes the thesis tree layout: `build_dataset.py` reads `data/fair_benchmarks_*/` at the
-repository root and writes `Thesis-Final/thesis-data/`; `build_figures.py` and `build_diagrams.py`
-write into `Thesis-Final/chapter/06/figures/` and the diagram directories; `build_all.py` drives all
-of them and verifies the manuscript's includes. Place them at `Thesis-Final/scripts/` with
-`ledger/runs.csv` at `Thesis-Final/thesis-data/runs.csv`, or pass the paths the scripts document.
+- **Raw measurement runs.** The per-run `result.json` files (2,460 of them, 32 MB) and the staged
+  corpora stay out of the repository: they are measurement output, they would dominate a clone, and
+  some dataset partitions approach GitHub's 100 MB per-file limit. `ledger/runs.csv` is the committed
+  extract — one row per run — and every table and chart in the thesis is derived from it or from the
+  aggregated CSVs in `Thesis-Final/thesis-data/`. To obtain the raw tree, ask the author; to regenerate
+  it, rerun the campaign (`harness/benchmark run`) with the seeds in `harness/lib/dataset.py`.
+- **The testbed's working application.** The dashboard that drove the campaign during development
+  (a Node front end, a Python backend and their dependencies) is not part of the reproduction; the
+  scripts here are what a reproduction needs.
+- **Build outputs.** The compiled PDFs and the project-local virtual environment are regenerated by
+  the commands below.
+- **Credentials.** See above.
 
 ---
 
-## Not included
+## Rebuild the manuscript
 
-- The generated corpora and per-rank partitions: reproducible from the published seeds
-  (`lib/dataset.py`, seed 42) and large.
-- MinIO object payloads (`minio/data/`), the virtual environment, and `node_modules/`.
-- Credentials: every password in this package is a placeholder (`CHANGEME`); the campaign's own
-  `.env` is not published.
+Needs `typst` (0.13 or newer), `pdftotext` only for the checks:
 
-## Licence
+```bash
+cd Thesis-Final
+typst compile Hybrid-Pthreads-MPI-Framework-for-Optimizing-Data-Deduplication-in-a-Cloud-Storage-System.typ out.pdf
+```
 
-No licence has been assigned to this package. Treat the code as the author's work; contact the
-author before redistributing it.
+The build is clean: zero errors, zero warnings, 197 pages. Nothing is fetched from the network; every
+figure the text includes is committed.
+
+## Regenerate the charts
+
+The charts are drawn from the committed ledger, so this works from a fresh clone — no raw data needed:
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r Thesis-Final/scripts/requirements.txt
+python3 Thesis-Final/scripts/build_figures.py     # the 8 Chapter 6 charts, PNG
+python3 Thesis-Final/scripts/build_diagrams.py    # the 14 Graphviz diagrams, SVG (needs `dot`)
+```
+
+`build_figures.py` reads `Thesis-Final/thesis-data/runs.csv`, the same file as `ledger/runs.csv`.
+`build_diagrams.py` compiles the authored `.dot` sources under `Thesis-Final/chapter/**/diagrams/`.
+
+## Rebuild the aggregated tables
+
+Needs the raw run tree, which is not in this repository:
+
+```bash
+# with ../data/ present (see "What is not here")
+python3 Thesis-Final/scripts/build_dataset.py     # runs.csv + 30 table CSVs in thesis-data/
+python3 Thesis-Final/scripts/build_all.py        # everything above, then all checks
+```
+
+## Check a result tree
+
+```bash
+python3 analysis/verify_ledger.py --data <result tree> --compare ledger/runs.csv
+```
+
+Runs the five checks of method appendix D.7 and exits non-zero on any disagreement.
+
+---
+
+## Status
+
+- **No licence is assigned.** There is no `LICENSE` file. The author retains all rights; the code and
+  text may be read for examination and research, but not redistributed, relicensed or reused
+  commercially without the author's permission.
+- **No DOI is assigned.** Nothing here is registered with a DOI agency.
+- The manuscript is graded against the institution's requirements; the compliance matrix in `docs/`
+  records how each one is answered.

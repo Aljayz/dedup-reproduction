@@ -1,0 +1,26 @@
+digraph G {
+  rankdir=LR;
+
+  graph [fontname="DejaVu Sans", fontsize=10, bgcolor="white", pad="0.15",
+         nodesep="0.30", ranksep="0.34", compound=true];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="#ffffff", color="#333333", penwidth=1.0, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555", penwidth=1.0,
+         arrowsize=0.7];
+
+  rank0 [label="Rank 0\n(orchestrator)", fillcolor="#f7dede", color="#a24b4b"];
+  ranki [label="Rank i\n(worker)", fillcolor="#eeeeee", color="#666666"];
+
+  sc [label="MPI_Scatter\n16 MB per step × 320", fillcolor="#dbe7f3", color="#2f5d8a"];
+  ga [label="MPI_Gather\n64 KB per step × 320", fillcolor="#dbe7f3", color="#2f5d8a"];
+  bc [label="MPI_Bcast\n4N bytes of counts", fillcolor="#dbe7f3", color="#2f5d8a"];
+  sv [label="MPI_Scatterv\n6.9 MB of index", fillcolor="#dbe7f3", color="#2f5d8a"];
+  rd [label="MPI_Reduce\n8 B per rank", fillcolor="#dbe7f3", color="#2f5d8a"];
+
+  rank0 -> sc -> ranki;
+  ranki -> ga -> rank0;
+  rank0 -> bc -> ranki;
+  rank0 -> sv -> ranki;
+  ranki -> rd -> rank0;
+  {rank=same; sc; ga; bc; sv; rd;}
+}

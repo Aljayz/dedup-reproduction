@@ -1,0 +1,40 @@
+sequenceDiagram
+    participant R0 as Rank 0 (Aggregator)
+    participant R1 as Rank 1
+    participant R2 as Rank 2
+    participant RN as Rank N-1
+
+    Note over R0,RN: Local Processing (no network communication)
+
+    R0->>R0: Read local partition via batched I/O
+    R1->>R1: Read local partition via batched I/O
+    R2->>R2: Read local partition via batched I/O
+    RN->>RN: Read local partition via batched I/O
+
+    R0->>R0: Hash with K Pthreads → per-thread unordered_set
+    R1->>R1: Hash with K Pthreads → per-thread unordered_set
+    R2->>R2: Hash with K Pthreads → per-thread unordered_set
+    RN->>RN: Hash with K Pthreads → per-thread unordered_set
+
+    R0->>R0: Barrier → merge DHTs → serialize to buffer
+    R1->>R1: Barrier → merge DHTs → serialize to buffer
+    R2->>R2: Barrier → merge DHTs → serialize to buffer
+    RN->>RN: Barrier → merge DHTs → serialize to buffer
+
+    Note over R0,RN: Single MPI Coordination Stage (O(N), <10% overhead)
+
+    R1->>R0: MPI_Reduce: total_chunks (uint64_t)
+    R1->>R0: MPI_Reduce: unique_chunks (uint64_t)
+    R2->>R0: MPI_Reduce: total_chunks (uint64_t)
+    R2->>R0: MPI_Reduce: unique_chunks (uint64_t)
+    RN->>R0: MPI_Reduce: total_chunks (uint64_t)
+    RN->>R0: MPI_Reduce: unique_chunks (uint64_t)
+    Note right of R0: 16 bytes per rank (2 × uint64_t)
+
+    R1->>R0: MPI_Gatherv: serialized DHT (~9/N MB)
+    R2->>R0: MPI_Gatherv: serialized DHT (~9/N MB)
+    RN->>R0: MPI_Gatherv: serialized DHT (~9/N MB)
+    Note right of R0: Digest volume per rank is dominated by the rank's own partition; the measured shares are in Sec. 5.6 and Sec. 6.6.
+
+    R0->>R0: Merge all received DHTs into global set
+    R0->>R0: Compute dedup ratio R = total / unique

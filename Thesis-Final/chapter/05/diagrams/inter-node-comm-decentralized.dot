@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=LR;
+
+  graph [fontname="DejaVu Sans", fontsize=10, bgcolor="white", pad="0.15",
+         nodesep="0.30", ranksep="0.34", compound=true];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="#ffffff", color="#333333", penwidth=1.0, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555", penwidth=1.0,
+         arrowsize=0.7];
+
+  graph [nodesep="0.42", ranksep="0.46"];
+  subgraph cluster_peers {
+    label="Compute phase — no inter-node traffic"; fontsize=9; fillcolor="#f4f6fa"; color="#b8c4d6"; style="rounded,dashed"
+    r0 [label="Rank 0", fillcolor="#eeeeee", color="#666666"];
+    r1 [label="Rank 1", fillcolor="#eeeeee", color="#666666"];
+    rn [label="Rank N−1", fillcolor="#eeeeee", color="#666666"];
+  }
+  red [label="MPI_Reduce ×2\ncounters (16 B/rank)", fillcolor="#dbe7f3", color="#2f5d8a"];
+  glen [label="MPI_Gather\nbuffer lengths (8 B/rank)", fillcolor="#dbe7f3", color="#2f5d8a"];
+  gv  [label="MPI_Gatherv\nserialized digests", fillcolor="#dbe7f3", color="#2f5d8a"];
+  agg [label="Rank 0 aggregation", fillcolor="#fff6d9", color="#8a6d3b"];
+  r0 -> red; r1 -> red; rn -> red;
+  r0 -> gv; r1 -> gv; rn -> gv;
+  r0 -> glen; r1 -> glen; rn -> glen;
+  glen -> gv [style=dashed, label="displacements"];
+  red -> agg; gv -> agg;
+  {rank=same; gv; agg;}
+}

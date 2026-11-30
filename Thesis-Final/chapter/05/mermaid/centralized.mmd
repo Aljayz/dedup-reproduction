@@ -1,0 +1,76 @@
+graph TD
+    %% Define Orchestrator Node
+    subgraph R0 [Orchestrator Node (Rank 0)]
+        direction TB
+        DS[Dataset (one stream)] --> SC[Scatter Controller]
+        SC --> GC[Gather Collector]
+        GC --> DP[DHT Partitioner]
+        DP --> RA[Reduce Aggregator]
+    end
+
+    %% Define Worker Node 1
+    subgraph W1 [Worker Rank 1]
+        direction TB
+        LS1[Network] --> W1D[Scatterv Data]
+        W1D --> W1H[K Pthreads SHA-256]
+        W1H --> W1G[Gather Digests]
+        W1G --> W1P[DHT Partition]
+        W1P --> W1U[Build unordered_set]
+        W1U --> W1R[Reduce Counts]
+    end
+
+    %% Define Worker Node 2
+    subgraph W2 [Worker Rank 2]
+        direction TB
+        LS2[Network] --> W2D[Scatterv Data]
+        W2D --> W2H[K Pthreads SHA-256]
+        W2H --> W2G[Gather Digests]
+        W2G --> W2P[DHT Partition]
+        W2P --> W2U[Build unordered_set]
+        W2U --> W2R[Reduce Counts]
+    end
+
+    %% Define Worker Node N-1
+    subgraph WN [Worker Rank N-1]
+        direction TB
+        LSN[Network] --> WND[Scatterv Data]
+        WND --> WNH[K Pthreads SHA-256]
+        WNH --> WNG[Gather Digests]
+        WNG --> WNP[DHT Partition]
+        WNP --> WNU[Build unordered_set]
+        WNU --> WNR[Reduce Counts]
+    end
+
+    %% Top-level edges: Orchestrator Scatterv to Workers
+    SC --> W1D
+    SC --> W2D
+    SC --> WND
+
+    %% Workers Gather back to Orchestrator
+    W1G --> GC
+    W2G --> GC
+    WNG --> GC
+
+    %% Orchestrator scatters DHT partitions
+    DP --> W1P
+    DP --> W2P
+    DP --> WNP
+
+    %% Workers Reduce back to Orchestrator
+    W1R --> RA
+    W2R --> RA
+    WNR --> RA
+
+    %% Styling
+    classDef default fill:#fff,stroke:#333,stroke-width:1px;
+    classDef nodeBox fill:#fff,stroke:#000,stroke-width:1px,rx:10px,ry:10px;
+
+    class DS,SC,GC,DP,RA nodeBox;
+    class LS1,W1D,W1H,W1G,W1P,W1U,W1R nodeBox;
+    class LS2,W2D,W2H,W2G,W2P,W2U,W2R nodeBox;
+    class LSN,WND,WNH,WNG,WNP,WNU,WNR nodeBox;
+
+    %% Style data text placeholders
+    style LS1 fill:none,stroke:none;
+    style LS2 fill:none,stroke:none;
+    style LSN fill:none,stroke:none;

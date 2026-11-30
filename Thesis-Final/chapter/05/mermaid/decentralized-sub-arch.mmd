@@ -1,0 +1,22 @@
+graph TD
+    %% Define Decentralized Worker Node Internals
+    subgraph W1 [Decentralized Worker Node]
+        direction TB
+        LS1[Local Storage] --> P1[partition-data]
+        P1 --> IO1[Batched I/O]
+        IO1 --> PT1[K Pthreads SHA-256]
+        PT1 --> DHT1[Per-thread unordered_sets]
+        DHT1 --> BAR[thread join]
+        BAR --> MERGE[Serial Merge (no lock)]
+        MERGE --> SER[Serialize DHT]
+        SER --> RED[MPI_Reduce]
+        SER --> GAT[MPI_Gatherv]
+    end
+
+    %% Styling
+    classDef default fill:#fff,stroke:#333,stroke-width:1px;
+    classDef nodeBox fill:#fff,stroke:#000,stroke-width:1px,rx:10px,ry:10px;
+
+    class LS1,IO1,PT1,DHT1,BAR,MERGE,SER,RED,GAT nodeBox;
+
+    style P1 fill:none,stroke:none;

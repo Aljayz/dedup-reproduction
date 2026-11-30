@@ -1,0 +1,17 @@
+# Pinned dependencies for the data pipeline (scripts/build_all.py).
+#
+# The pipeline runs inside the project-local virtual environment at
+# <repository root>/.tools/venv, which build_all.py creates and populates from
+# this file.  These are the exact versions the committed artifacts were built
+# with (Python 3.12.3); pinning them keeps the charts reproducible.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6

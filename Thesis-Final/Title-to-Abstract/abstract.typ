@@ -1,0 +1,10 @@
+= ABSTRACT <abstract>
+#linebreak()
+#par(first-line-indent: 3em)[Data deduplication reduces what a cloud object store must persist, but it puts hashing and fingerprint lookup on the write path, where their cost caps ingest. This study designs, implements and evaluates a hybrid Pthreads-MPI framework for that pipeline: threads hash inside a node, and message passing coordinates the nodes that share one deduplication decision. Two engines differ only in how data reaches a node. An orchestrator reads the dataset and distributes raw chunks; alternatively the dataset is partitioned in advance, so each node reads its own stream and the nodes exchange digests.]
+
+#par(first-line-indent: 3em)[Both ran on one four-node commodity cluster over five datasets from 100 MB to 5 GB, at two duplication levels, with one to eight threads per node and three replicates: 2,460 runs forming 1,230 paired comparisons. At a single node the centralized design led once threads were added, by up to 2.4× at four threads; at the second node it collapsed, because communication then took almost all of its runtime.]
+
+#par(first-line-indent: 3em)[At 5 GB the decentralized design reached 3.04–3.29× at one thread per node and 7.39–9.27× at eight, each against its own sequential baseline, and was 20.9–21.9 times faster than the centralized design at two nodes with one thread and 128.2–139.7 times at four nodes with eight. Distributing raw chunks sends three quarters of the dataset across one interface at four nodes; exchanging digests sends a fraction of it. The study contributes a paired design that makes the comparison interpretable, a measured account of where the pipeline spends its time, and four recommendations: partition before the run, exchange fingerprints instead of data, size the thread pool to the node's read path, and treat the index exchange as the next bottleneck. Execution is assumed failure-free and chunking stays fixed-size; the results describe the class of S3-compatible stores, none of which sat in the measured path.]
+
+#linebreak()
+*Keywords:* Data deduplication, Hybrid parallel computing, Pthreads, MPI, Cloud object storage.

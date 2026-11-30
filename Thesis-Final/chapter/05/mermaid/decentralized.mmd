@@ -1,0 +1,63 @@
+graph TD
+    %% Worker Node 1
+    subgraph W1 [Worker Rank 0]
+        direction TB
+        LS1[Local Storage] --> P1[part-0-data]
+        P1 --> IO1[Batched I/O]
+        IO1 --> PT1[K Pthreads SHA-256]
+        PT1 --> DHT1[Local DHT + Dedup Check]
+        DHT1 --> SER1[Serialize DHT → buf]
+    end
+
+    %% Worker Node 2
+    subgraph W2 [Worker Rank 1]
+        direction TB
+        LS2[Local Storage] --> P2[part-1-data]
+        P2 --> IO2[Batched I/O]
+        IO2 --> PT2[K Pthreads SHA-256]
+        PT2 --> DHT2[Local DHT + Dedup Check]
+        DHT2 --> SER2[Serialize DHT → buf]
+    end
+
+    %% Worker Node 3
+    subgraph W3 [Worker Rank 2]
+        direction TB
+        LS3[Local Storage] --> P3[part-2-data]
+        P3 --> IO3[Batched I/O]
+        IO3 --> PT3[K Pthreads SHA-256]
+        PT3 --> DHT3[Local DHT + Dedup Check]
+        DHT3 --> SER3[Serialize DHT → buf]
+    end
+
+    %% Worker Node 4
+    subgraph W4 [Worker Rank N-1]
+        direction TB
+        LS4[Local Storage] --> P4[part-N-data]
+        P4 --> IO4[Batched I/O]
+        IO4 --> PT4[K Pthreads SHA-256]
+        PT4 --> DHT4[Local DHT + Dedup Check]
+        DHT4 --> SER4[Serialize DHT → buf]
+    end
+
+    %% MPI Coordination Stage
+    MPI[Single MPI Coordination<br/>MPI_Reduce + MPI_Gatherv]
+
+    %% Aggregation Node
+    GBA[Rank 0 Aggregator<br/>Merge global DHT → dedup ratio]
+
+    %% Connections
+    W1 --> MPI
+    W2 --> MPI
+    W3 --> MPI
+    W4 --> MPI
+    MPI --> GBA
+
+    classDef default fill:#fff,stroke:#333,stroke-width:1px;
+    classDef nodeBox fill:#fff,stroke:#000,stroke-width:1px,rx:10px,ry:10px;
+
+    class LS1,IO1,PT1,DHT1,SER1,LS2,IO2,PT2,DHT2,SER2,LS3,IO3,PT3,DHT3,SER3,LS4,IO4,PT4,DHT4,SER4,MPI,GBA nodeBox;
+
+    style P1 fill:none,stroke:none;
+    style P2 fill:none,stroke:none;
+    style P3 fill:none,stroke:none;
+    style P4 fill:none,stroke:none;

@@ -1,6 +1,14 @@
+# raw measurement runs and staged corpora: not published (see README)
+data/
+# the testbed's working application and its dependencies
+Dedup-Thesis/
+# environments, caches, build outputs
 .venv/
-__pycache__/
+.tools/
+**/__pycache__/
 *.pyc
+Thesis-Final/*.pdf
+# local credentials
 .env
-*.dat
 minio/
+*.dat

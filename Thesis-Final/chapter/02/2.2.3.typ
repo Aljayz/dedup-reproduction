@@ -1,0 +1,7 @@
+=== Locus <2.2.3>
+
+#par(first-line-indent: 3em)[Locus is where in the system the index is consulted. _Source-side_ deduplication checks at the client before transmission, which saves network bandwidth and requires the client to hold or query index state, raising the question of how much fingerprint information a client may be trusted with @dong2011 @song2024. _Target-side_ deduplication checks at the storage node after transmission, keeping index state server-side while spending bandwidth on data that may prove redundant @wei2010.]
+
+#par(first-line-indent: 3em)[Between them sit routed designs. A client sends a fingerprint to a placement service, which returns the node holding the corresponding chunk, and the client writes only novel chunks to their assigned node @su2023. Routing dominates in distributed deduplication because it keeps index ownership on the target side without broadcast queries. Its performance depends on the routing function, not on the storage nodes themselves @wei2010 @su2023.]
+
+#par(first-line-indent: 3em)[The framework evaluated here is target-side inside a node and partitioned across nodes. Each rank keeps its own fingerprint set for the partition it processed, and a final exchange reconciles digests across ranks. That makes it a routed design whose routing function is the static partition assignment, the simplest routing that stays balanced while partitions are equal in size @feng2022.]

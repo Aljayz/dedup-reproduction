@@ -1,0 +1,19 @@
+graph TD
+    %% Define Centralized Worker Node Internals
+    subgraph W1 [Centralized Worker Node]
+        direction TB
+        NW[Network] --> RX[Scatterv Receive]
+        RX --> PT[K Pthreads SHA-256]
+        PT --> GV[Gather Send]
+        GV --> RX2[DHT Partition Receive]
+        RX2 --> US[Build unordered_set]
+        US --> RD[Reduce Send]
+    end
+
+    %% Styling
+    classDef default fill:#fff,stroke:#333,stroke-width:1px;
+    classDef nodeBox fill:#fff,stroke:#000,stroke-width:1px,rx:10px,ry:10px;
+
+    class NW,RX,PT,GV,RX2,US,RD nodeBox;
+
+    style NW fill:none,stroke:none;

@@ -1,0 +1,38 @@
+#set page(numbering: none)
+#heading("TITLE PAGE")
+#linebreak()
+#linebreak()
+#linebreak()
+#linebreak()
+#linebreak()
+
+#align(center, "A Thesis\nPresented to the\nFaculty of the Department of Computing Science\nCollege of Information and Computing Sciences\nMindanao State University — Main Campus\nMarawi City")
+
+#linebreak()
+#linebreak()
+#linebreak()
+#linebreak()
+
+#align(center, "In Partial Fulfillment of the Requirements for the Degree\nBachelor of Science in Computer Science")
+
+#linebreak()
+#linebreak()
+#linebreak()
+#linebreak()
+
+
+#align(center, strong("ALBERT JAY B. ROSIQUE"))
+#align(center, "Researcher")
+#linebreak()
+#linebreak()
+#linebreak()
+#linebreak()
+#align(center, strong("PROF. JANICE F. WADE, MSCS"))
+#align(center, "Adviser")
+#linebreak()
+#align(center, strong("PROF. LLEWELYN A. ELCANA, MSCS (CAR)"))
+#align(center, "Co-Adviser")
+#linebreak()
+#linebreak()
+#linebreak()
+#align(center, "November 2026")

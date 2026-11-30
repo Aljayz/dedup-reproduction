@@ -1,0 +1,36 @@
+digraph G {
+  rankdir=TB;
+
+  graph [fontname="DejaVu Sans", fontsize=10, bgcolor="white", pad="0.15",
+         nodesep="0.30", ranksep="0.34", compound=true];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="#ffffff", color="#333333", penwidth=1.0, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555", penwidth=1.0,
+         arrowsize=0.7];
+
+  graph [ranksep="0.11", nodesep="0.26"];
+  subgraph cluster_store {
+    label="S3-compatible object store (MinIO, Ceph, Amazon S3)\nstripes ingested data across nodes";
+    fontsize=9; fontcolor="#2f5d8a"; fillcolor="#f4f6fa"; color="#b8c4d6"; style="rounded,dashed";
+    stripe [label="Dataset already partitioned one stream per node", fillcolor="#eeeeee", color="#666666"];
+  }
+
+  src   [label="Input data stream", fillcolor="#eeeeee", color="#666666"];
+  part  [label="Partitioning\n(one stream per node)", fillcolor="#dbe7f3", color="#2f5d8a"];
+  chunk [label="Fixed-size chunking\n8 KB", fillcolor="#e3f0e6", color="#3f7a52"];
+  hash  [label="SHA-256 hashing\nK Pthreads per node", fillcolor="#e3f0e6", color="#3f7a52"];
+  check [label="Duplicate check\nagainst global index", shape=diamond, fillcolor="#fff6d9", color="#8a6d3b"];
+  store [label="Store chunk and\ninsert digest", fillcolor="#eeeeee", color="#666666"];
+  ref   [label="Increment reference\ncounter", fillcolor="#eeeeee", color="#666666"];
+  recipe[label="Update file recipe", fillcolor="#eeeeee", color="#666666"];
+  glob  [label="Assemble global recipe\n(MPI_Reduce ×2 + MPI_Gatherv)", fillcolor="#dbe7f3", color="#2f5d8a"];
+  out   [label="Deduplicated storage", fillcolor="#eeeeee", color="#666666"];
+
+  stripe -> src [style=dashed, color="#2f5d8a"];
+  src -> part -> chunk -> hash -> check;
+  check -> store [label="  no"];
+  check -> ref   [label="  yes"];
+  store -> recipe;
+  ref   -> recipe;
+  recipe -> glob -> out;
+}

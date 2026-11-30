@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=TB;
+
+  graph [fontname="DejaVu Sans", fontsize=10, bgcolor="white", pad="0.15",
+         nodesep="0.30", ranksep="0.34", compound=true];
+  node  [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled",
+         fillcolor="#ffffff", color="#333333", penwidth=1.0, margin="0.14,0.07"];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#555555", penwidth=1.0,
+         arrowsize=0.7];
+
+  s1 [label="Stage 1 — local batched read\n(no network)", fillcolor="#eeeeee", color="#666666"];
+  s2 [label="Stage 2 — SHA-256 digest\n(≈85% of per-node compute)", fillcolor="#e3f0e6", color="#3f7a52"];
+  s3 [label="Stage 3 — insert into thread-private set\nno locking", fillcolor="#e3f0e6", color="#3f7a52"];
+  s4 [label="Stage 4 — join, merge, serialize,\nMPI_Reduce ×2 + MPI_Gather (lengths),\nMPI_Gatherv", fillcolor="#dbe7f3", color="#2f5d8a"];
+  s5 [label="Stage 5 — rank 0 merges, computes ratio,\nupdates in-memory recipe", fillcolor="#fff6d9", color="#8a6d3b"];
+  s1 -> s2 -> s3 -> s4 -> s5;
+}

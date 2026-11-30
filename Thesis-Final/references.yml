@@ -1,0 +1,1276 @@
+amdahl1967:
+    type: article
+    title: "Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities"
+    author:
+        - Amdahl, G. M.
+    date: 1967
+    parent:
+        type: proceedings
+        title: "Proceedings of the April 18-20, 1967, Spring Joint Computer Conference (AFIPS '67)"
+    page-range: 483-485
+    serial-number:
+        doi: "10.1145/1465482.1465560"
+
+
+gustafson1988:
+    type: article
+    title: "Reevaluating Amdahl's Law"
+    author:
+        - Gustafson, J. L.
+    date: 1988
+    parent:
+        type: periodical
+        title: "Communications of the ACM"
+        volume: 31
+        issue: 5
+    page-range: 532-533
+    serial-number:
+        doi: "10.1145/42411.42415"
+
+
+culler1993:
+    type: article
+    title: "LogP: Towards a Realistic Model of Parallel Computation"
+    author:
+        - Culler, D.
+        - Karp, R.
+        - Patterson, D.
+        - Sahay, A.
+        - Schauser, K. E.
+        - Santos, E.
+        - Subramonian, R.
+        - von Eicken, T.
+    date: 1993
+    parent:
+        type: proceedings
+        title: "Proceedings of the Fourth ACM SIGPLAN Symposium on Principles and Practice of Parallel Programming (PPoPP '93)"
+    page-range: 1-12
+    serial-number:
+        doi: "10.1145/155332.155333"
+
+
+gropp2014:
+    type: book
+    title: "Using MPI: Portable Parallel Programming with the Message-Passing Interface"
+    author:
+        - Gropp, W.
+        - Lusk, E.
+        - Skjellum, A.
+    date: 2014
+    publisher: The MIT Press
+    edition: 3rd
+
+butenhof1997:
+    type: book
+    title: "Programming with POSIX Threads"
+    author: Butenhof, D. R.
+    date: 1997
+    publisher: Addison-Wesley Professional
+
+grama2003:
+    type: book
+    title: "Introduction to Parallel Computing"
+    author:
+        - Grama, A.
+        - Gupta, A.
+        - Karypis, G.
+        - Kumar, V.
+    date: 2003
+    edition: 2nd
+    publisher: Addison-Wesley
+
+gunther2007:
+    type: book
+    title: "Guerrilla Capacity Planning: A Tactical Approach to Planning for Highly Scalable Applications and Services"
+    author: Gunther, N. J.
+    date: 2007
+    publisher: Springer
+    serial-number:
+        doi: "10.1007/978-3-540-31010-5"
+
+
+zhu2008:
+    type: article
+    title: "Avoiding the Disk Bottleneck in the Data Domain Deduplication File System"
+    author:
+        - Zhu, B.
+        - Li, K.
+        - Patterson, H.
+    date: 2008
+    parent:
+        type: proceedings
+        title: "Proceedings of the 6th USENIX Conference on File and Storage Technologies (FAST '08)"
+    page-range: 269-282
+
+elshimi2012:
+    type: article
+    title: "Primary Data Deduplication---Large Scale Study and System Design"
+    author:
+        - El-Shimi, A.
+        - Kalach, R.
+        - Kumar, A.
+        - Oltean, A.
+        - Li, J.
+        - Sengupta, S.
+    date: 2012
+    parent:
+        type: proceedings
+        title: "Proceedings of the 2012 USENIX Annual Technical Conference (USENIX ATC '12)"
+    page-range: 285-296
+
+meyer2012:
+    type: article
+    title: "A Study of Practical Deduplication"
+    author:
+        - Meyer, D. T.
+        - Bolosky, W. J.
+    date: 2012
+    parent:
+        type: periodical
+        title: "ACM Transactions on Storage"
+        volume: 7
+        issue: 4
+    page-range: 1-20
+    serial-number:
+        doi: "10.1145/2078861.2078864"
+
+
+quinlan2002:
+    type: article
+    title: "Venti: A New Approach to Archival Data Storage"
+    author:
+        - Quinlan, S.
+        - Dorward, S.
+    date: 2002
+    parent:
+        type: proceedings
+        title: "Proceedings of the 1st USENIX Conference on File and Storage Technologies (FAST '02)"
+    page-range: 89-101
+
+lillibridge2009:
+    type: article
+    title: "Sparse Indexing: Large Scale, Inline Deduplication Using Sampling and Locality"
+    author:
+        - Lillibridge, M.
+        - Eshghi, K.
+        - Bhagwat, D.
+        - Deolalikar, V.
+        - Trezise, G.
+        - Camble, P.
+    date: 2009
+    parent:
+        type: proceedings
+        title: "Proceedings of the 7th USENIX Conference on File and Storage Technologies (FAST '09)"
+    page-range: 111-123
+
+dong2011:
+    type: article
+    title: "Tradeoffs in Scalable Data Routing for Deduplication Clusters"
+    author:
+        - Dong, Wei
+        - Douglis, Fred
+        - Li, Kai
+        - Patterson, Hugo
+        - Reddy, Sazzala
+        - Shilane, Philip
+    date: 2011
+    parent:
+        type: proceedings
+        title: "Proceedings of the 9th USENIX Conference on File and Storage Technologies (FAST '11)"
+    page-range: 15-29
+
+wei2010:
+    type: article
+    title: "MAD2: A Scalable High-Throughput Exact Deduplication Approach for Network Backup Services"
+    author:
+        - Wei, J.
+        - Jiang, H.
+        - Zhou, K.
+        - Feng, D.
+    date: 2010
+    parent:
+        type: proceedings
+        title: "Proceedings of the IEEE 26th Symposium on Mass Storage Systems and Technologies (MSST '10)"
+    page-range: 1-14
+    serial-number:
+        doi: "10.1109/MSST.2010.5496987"
+
+
+debnath2011:
+    type: article
+    title: "ChunkStash: Speeding up Inline Storage Deduplication using Flash Memory"
+    author:
+        - Debnath, B.
+        - Sengupta, S.
+        - Li, J.
+    date: 2010
+    parent:
+        type: proceedings
+        title: "Proceedings of the 2010 USENIX Annual Technical Conference (USENIX ATC '10)"
+    page-range: 16-29
+
+kruus2010:
+    type: article
+    title: "Bimodal Content Defined Chunking for Backup Streams"
+    author:
+        - Kruus, E.
+        - Ungureanu, C.
+        - Dubnicki, C.
+    date: 2010
+    parent:
+        type: proceedings
+        title: "Proceedings of the 8th USENIX Conference on File and Storage Technologies (FAST '10)"
+    page-range: 239-252
+
+wallace2012:
+    type: article
+    title: "Characteristics of Backup Workloads in Production Systems"
+    author:
+        - Wallace, Grant
+        - Douglis, Fred
+        - Qian, Hangwei
+        - Shilane, Philip
+        - Smaldone, Stephen
+        - Chamness, Mark
+        - Hsu, Windsor W.
+    date: 2012
+    parent:
+        type: proceedings
+        title: "Proceedings of the 10th USENIX Conference on File and Storage Technologies (FAST '12)"
+    page-range: 1-16
+
+tarasov2012:
+    type: article
+    title: "Generating Realistic Datasets for Deduplication Analysis"
+    author:
+        - Tarasov, Vasily
+        - Mudrankit, Amar
+        - Buik, Will
+        - Shilane, Philip
+        - Kuenning, Geoff
+        - Zadok, Erez
+    date: 2012
+    parent:
+        type: proceedings
+        title: "Proceedings of the 2012 USENIX Annual Technical Conference (USENIX ATC '12)"
+    page-range: 261-272
+
+xia2016:
+    type: article
+    title: "FastCDC: A Fast and Efficient Content-Defined Chunking Approach for Data Deduplication"
+    author:
+        - Xia, Wen
+        - Jiang, Hong
+        - Feng, Dan
+        - Hua, Yu
+    date: 2016
+    parent:
+        type: proceedings
+        title: "Proceedings of the 2016 USENIX Annual Technical Conference (USENIX ATC '16)"
+    page-range: 101-114
+
+xia2020:
+    type: article
+    title: "The Design of Fast Content-Defined Chunking for Data Deduplication Based Storage Systems"
+    author:
+        - Xia, Wen
+        - Jiang, Hong
+        - Feng, Dan
+        - Hua, Yu
+        - Fu, Min
+        - Zhou, Yucheng
+        - Yao, Qiuyang
+    date: 2020
+    parent:
+        type: periodical
+        title: "IEEE Transactions on Parallel and Distributed Systems"
+        volume: 31
+        issue: 9
+    page-range: 2017-2031
+    serial-number:
+        doi: "10.1109/TPDS.2020.2984632"
+
+
+zhang2015:
+    type: article
+    title: "AE: An Asymmetric Extremum Content Defined Chunking Algorithm for Fast and Bandwidth-Efficient Data Deduplication"
+    author:
+        - Zhang, Yucheng
+        - Jiang, Hong
+        - Feng, Dan
+        - Xia, Wen
+        - Fu, Min
+        - Xu, Fangting
+        - Jiang, Yukun
+    date: 2015
+    parent:
+        type: proceedings
+        title: "Proceedings of the IEEE Conference on Computer Communications (INFOCOM '15)"
+    page-range: 1337-1345
+    serial-number:
+        doi: "10.1109/INFOCOM.2015.7218510"
+
+
+traff2018:
+    type: article
+    title: "Practical, Distributed, Low Overhead Algorithms for Irregular Gather and Scatter Collectives"
+    author: Träff, Jesper Larsson
+    date: 2018
+    parent:
+        type: periodical
+        title: "Parallel Computing"
+        volume: 75
+    page-range: 100-117
+    serial-number:
+        doi: "10.1016/j.parco.2018.04.003"
+
+
+oh2018:
+    type: article
+    title: "Design of Global Data Deduplication for a Scale-Out Distributed Storage System"
+    author:
+        - Oh, Myoungwon
+        - Park, Sejin
+        - Yoon, Jungyeon
+        - Kim, Sangjae
+        - Lee, Kang-Won
+        - Weil, Sage
+        - Yeom, Heon Y.
+        - Jung, Myoungsoo
+    date: 2018
+    parent:
+        type: proceedings
+        title: "Proceedings of the 38th IEEE International Conference on Distributed Computing Systems (ICDCS '18)"
+    page-range: 1063-1073
+    serial-number:
+        doi: "10.1109/ICDCS.2018.00106"
+
+
+mell2009:
+    type: report
+    title: "The NIST Definition of Cloud Computing"
+    author:
+        - Mell, Peter
+        - Grance, Tim
+    date: 2011
+    organization: "National Institute of Standards and Technology"
+    serial-number:
+        doi: "10.6028/NIST.SP.800-145"
+
+ghemawat2003:
+    type: article
+    title: "The Google File System"
+    author:
+        - Ghemawat, Sanjay
+        - Gobioff, Howard
+        - Leung, Shun-Tak
+    date: 2003
+    parent:
+        type: proceedings
+        title: "Proceedings of the 19th ACM Symposium on Operating Systems Principles (SOSP '03)"
+    page-range: 29-43
+    serial-number:
+        doi: "10.1145/945445.945450"
+
+
+dean2004:
+    type: article
+    title: "MapReduce: Simplified Data Processing on Large Clusters"
+    author:
+        - Dean, Jeffrey
+        - Ghemawat, Sanjay
+    date: 2004
+    parent:
+        type: proceedings
+        title: "6th Symposium on Operating Systems Design and Implementation (OSDI '04)"
+    page-range: 137-150
+
+hevner2004:
+    type: article
+    title: "Design Science in Information Systems Research"
+    author:
+        - Hevner, Alan R.
+        - March, Salvatore T.
+        - Park, Jinsoo
+        - Ram, Sudha
+    date: 2004
+    parent:
+        type: periodical
+        title: "MIS Quarterly"
+        volume: 28
+        issue: 1
+        publisher: Society for Information Management and The Management Information Systems Research Center
+    page-range: 75-105
+    serial-number:
+        doi: "10.2307/25148625"
+
+
+bland2013:
+    type: article
+    title: "Post-failure Recovery of MPI Communication Capability: Design and Rationale"
+    author:
+        - Bland, W.
+        - Bouteiller, A.
+        - Herault, T.
+        - Bosilca, G.
+        - Dongarra, J. J.
+    date: 2013
+    parent:
+        type: periodical
+        title: "International Journal of High Performance Computing Applications"
+        volume: 27
+        issue: 3
+    page-range: 244-254
+    serial-number:
+        doi: "10.1177/1094342013488238"
+
+
+iperf3:
+    type: misc
+    title: "iperf3: A TCP, UDP, and SCTP Network Bandwidth Measurement Tool"
+    author:
+        - "ESnet / Lawrence Berkeley National Laboratory"
+    date: 2014
+    url: "https://software.es.net/iperf/"
+
+minio:
+    type: misc
+    title: "MinIO Object Storage for Linux: Documentation"
+    date: 2026
+    url: "https://min.io/docs/minio/linux/index.html"
+
+feng2022:
+    type: book
+    title: "Data Deduplication for High Performance Storage System"
+    author:
+        - "Feng, Dan"
+    date: 2022
+    serial-number:
+        doi: "10.1007/978-981-19-0112-6"
+
+jamil2025:
+    type: article
+    title: "DEDUPKV: A Space-Efficient and High-Performance Key-Value Store via Fine-Grained Deduplication"
+    author:
+        - "Jamil, Safdar"
+        - "Khan, Awais"
+        - "He, Xubin"
+        - "Kim, Youngjae"
+    date: 2025
+    parent:
+        type: proceedings
+        title: "Proceedings of the 39th ACM International Conference on Supercomputing"
+    page-range: "580-595"
+    serial-number:
+        doi: "10.1145/3721145.3730424"
+
+huang2024:
+    type: article
+    title: "Palantir: Hierarchical Similarity Detection for Post-Deduplication Delta Compression"
+    author:
+        - "Huang, Hongming"
+        - "Wang, Peng"
+        - "Su, Qiang"
+        - "Xu, Hong"
+        - "Xue, Chun Jason"
+        - "Brinkmann, André"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2"
+    page-range: "830-845"
+    serial-number:
+        doi: "10.1145/3620665.3640353"
+
+udayashankar2024:
+    type: article
+    title: "SeqCDC: Hashless Content-Defined Chunking for Data Deduplication"
+    author:
+        - "Udayashankar, Sreeharsha"
+        - "Baba, Abdelrahman"
+        - "Al-Kiswany, Samer"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "Proceedings of the 25th International Middleware Conference"
+    page-range: "292-298"
+    serial-number:
+        doi: "10.1145/3652892.3700766"
+
+zhou2022:
+    type: article
+    title: "UltraCDC:A Fast and Stable Content-Defined Chunking Algorithm for Deduplication-based Backup Storage Systems"
+    author:
+        - "Zhou, Peng"
+        - "Wang, Zhenyu"
+        - "Xia, Wen"
+        - "Zhang, Haotong"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "2022 IEEE International Performance, Computing, and Communications Conference (IPCCC)"
+    page-range: "298-304"
+    serial-number:
+        doi: "10.1109/ipccc55026.2022.9894295"
+
+wan2022:
+    type: article
+    title: "SuperCDC: A Hybrid Design of High-Performance Content-Defined Chunking for Fast Deduplication"
+    author:
+        - "Wan, Binzhaoshuo"
+        - "Pu, Lifeng"
+        - "Zou, Xiangyu"
+        - "Li, Shiyi"
+        - "Wang, Peng"
+        - "Xia, Wen"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "2022 IEEE 40th International Conference on Computer Design (ICCD)"
+    page-range: "170-178"
+    serial-number:
+        doi: "10.1109/iccd56317.2022.00034"
+
+ye2022:
+    type: article
+    title: "Chunk Content is not Enough: Chunk-Context Aware Resemblance Detection for Deduplication Delta Compression"
+    author:
+        - "Ye, Xuming"
+        - "Xue, Xiaoye"
+        - "Tian, Wenlong"
+        - "Li, Ruixuan"
+        - "Xiao, Weijun"
+        - "Xu, Zhiyong"
+        - "Wan, Yaping"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "2022 Data Compression Conference (DCC)"
+    page-range: "492-492"
+    serial-number:
+        doi: "10.1109/dcc52660.2022.00103"
+
+ellappan2023:
+    type: article
+    title: "A smart hybrid content-defined chunking algorithm for data deduplication in cloud storage"
+    author:
+        - "Ellappan, Manogar"
+        - "Murugappan, Abirami"
+    date: 2023
+    parent:
+        type: periodical
+        title: "Soft Computing"
+        volume: 28
+        issue: 15-16
+    page-range: "9037-9052"
+    serial-number:
+        doi: "10.1007/s00500-023-09290-7"
+
+zhao2024:
+    type: article
+    title: "Encrypted Data Reduction: Removing Redundancy from Encrypted Data in Outsourced Storage"
+    author:
+        - "Zhao, Jia"
+        - "Yang, Zuoru"
+        - "Li, Jingwei"
+        - "Lee, Patrick P. C."
+    date: 2024
+    parent:
+        type: periodical
+        title: "ACM Transactions on Storage"
+        volume: 20
+        issue: 4
+    page-range: "1-30"
+    serial-number:
+        doi: "10.1145/3685278"
+
+song2024:
+    type: article
+    title: "Enabling Transparent Deduplication and Auditing for Encrypted Data in Cloud"
+    author:
+        - "Song, Mingyang"
+        - "Hua, Zhongyun"
+        - "Zheng, Yifeng"
+        - "Xiang, Tao"
+        - "Jia, Xiaohua"
+    date: 2024
+    parent:
+        type: periodical
+        title: "IEEE Transactions on Dependable and Secure Computing"
+        volume: 21
+        issue: 4
+    page-range: "3545-3561"
+    serial-number:
+        doi: "10.1109/tdsc.2023.3334475"
+
+su2023:
+    type: article
+    title: "GreDedup: A Greedy-Based Application-Aware Data Routing Strategy for Distributed Deduplication"
+    author:
+        - "Su, Jun"
+        - "Fu, Yinjin"
+        - "Xiao, Nong"
+        - "Qian, Yingjin"
+    date: 2023
+    parent:
+        type: proceedings
+        title: "2023 IEEE 29th International Conference on Parallel and Distributed Systems (ICPADS)"
+    page-range: "2855-2858"
+    serial-number:
+        doi: "10.1109/icpads60453.2023.00407"
+
+li2025rewrite:
+    type: article
+    title: "Hybrid-Rewrite: A Rewriting Framework for Hybrid Deduplication and Delta Compression"
+    author:
+        - "Li, Qiao"
+        - "Jiang, Hong"
+        - "Zhang, Yucheng"
+        - "Xu, Zichen"
+        - "Wu, Junyun"
+        - "Lu, Puchen"
+    date: 2025
+    parent:
+        type: proceedings
+        title: "2025 IEEE 43rd International Conference on Computer Design (ICCD)"
+    page-range: "458-465"
+    serial-number:
+        doi: "10.1109/iccd65941.2025.00071"
+
+dong2023:
+    type: article
+    title: "Low-Latency and Scalable Full-path Indexing Metadata Service for Distributed File Systems"
+    author:
+        - "Dong, Chao"
+        - "Wang, Fang"
+        - "Yang, Yuxin"
+        - "Lei, Mengya"
+        - "Zhang, Jianshun"
+        - "Feng, Dan"
+    date: 2023
+    parent:
+        type: proceedings
+        title: "2023 IEEE 41st International Conference on Computer Design (ICCD)"
+    page-range: "283-290"
+    serial-number:
+        doi: "10.1109/iccd58817.2023.00051"
+
+pang2026:
+    type: article
+    title: "Synthetic Data Generation for Storage Trace Augmentation"
+    author:
+        - "Pang, Lu"
+        - "Kant, Krishna"
+    date: 2026
+    parent:
+        type: periodical
+        title: "ACM Transactions on Storage"
+        volume: 22
+        issue: 1
+    page-range: "1-29"
+    serial-number:
+        doi: "10.1145/3767317"
+
+jin2023:
+    type: article
+    title: "Accelerating Content-Defined Chunking for Data Deduplication Based on Speculative Jump"
+    author:
+        - "Jin, Xiaozhong"
+        - "Liu, Haikun"
+        - "Ye, Chencheng"
+        - "Liao, Xiaofei"
+        - "Jin, Hai"
+        - "Zhang, Yu"
+    date: 2023
+    parent:
+        type: periodical
+        title: "IEEE Transactions on Parallel and Distributed Systems"
+        volume: 34
+        issue: 9
+    page-range: "2568-2579"
+    serial-number:
+        doi: "10.1109/tpds.2023.3290770"
+
+udayashankar2026:
+    type: article
+    title: "Accelerating Data Chunking in Deduplication Systems using Vector Instructions"
+    author:
+        - "Udayashankar, Sreeharsha"
+        - "Baba, Abdelrahman"
+        - "Al-Kiswany, Samer"
+    date: 2026
+    parent:
+        type: periodical
+        title: "ACM Transactions on Storage"
+        volume: 22
+        issue: 4
+    page-range: "1-27"
+    serial-number:
+        doi: "10.1145/3797270"
+
+chen2022:
+    type: article
+    title: "SeqDLM: A Sequencer-Based Distributed Lock Manager for Efficient Shared File Access in a Parallel File System"
+    author:
+        - "Chen, Qi"
+        - "Ma, Shaonan"
+        - "Chen, Kang"
+        - "Ma, Teng"
+        - "Liu, Xin"
+        - "Chen, Dexun"
+        - "Wu, Yongwei"
+        - "Chen, Zuoning"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "SC22: International Conference for High Performance Computing, Networking, Storage and Analysis"
+    page-range: "1-14"
+    serial-number:
+        doi: "10.1109/sc41404.2022.00060"
+
+li2024sha:
+    type: article
+    title: "A High Performance Hardware Implementation of SHA-256 Algorithm"
+    author:
+        - "Li, Tuo"
+        - "Cheng, Chao"
+        - "Wang, Ruiting"
+        - "Wang, Changhong"
+        - "Zou, Xiaofeng"
+        - "Yu, Dunshan"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "2024 IEEE 4th International Conference on Information Technology, Big Data and Artificial Intelligence (ICIBA)"
+    page-range: "477-481"
+    serial-number:
+        doi: "10.1109/iciba62489.2024.10869248"
+
+suhaili2022:
+    type: article
+    title: "FPGA-based Implementation of SHA-256 with Improvement of Throughput using Unfolding Transformation"
+    author:
+        - "Suhaili, Shamsiah"
+        - "Julai, Norhuzaimin"
+    date: 2022
+    parent:
+        type: periodical
+        title: "Pertanika Journal of Science and Technology"
+        volume: 30
+        issue: 1
+    page-range: "581-603"
+    serial-number:
+        doi: "10.47836/pjst.30.1.32"
+
+abdullah2025:
+    type: article
+    title: "Optimizing Blockchain Network Performance Using Blake3 Hash Function in POS Consensus Algorithm"
+    author:
+        - "Abdullah Jasim, Zainab"
+        - "Kadhim Hadi, Ameer"
+    date: 2025
+    parent:
+        type: periodical
+        title: "IEEE Access"
+        volume: 13
+    page-range: "44760-44774"
+    serial-number:
+        doi: "10.1109/access.2025.3546723"
+
+wilkins2022:
+    type: article
+    title: "ACCLAiM: Advancing the Practicality of MPI Collective Communication Autotuning Using Machine Learning"
+    author:
+        - "Wilkins, Michael"
+        - "Guo, Yanfei"
+        - "Thakur, Rajeev"
+        - "Dinda, Peter"
+        - "Hardavellas, Nikos"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "2022 IEEE International Conference on Cluster Computing (CLUSTER)"
+    page-range: "161-171"
+    serial-number:
+        doi: "10.1109/cluster51413.2022.00030"
+
+alizadeh2022:
+    type: article
+    title: "Efficient Process Arrival Pattern Aware Collective Communication for Deep Learning"
+    author:
+        - "Alizadeh, Pedram"
+        - "Sojoodi, Amirhossein"
+        - "Hassan Temucin, Yiltan"
+        - "Afsahi, Ahmad"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "Proceedings of the 29th European MPI Users' Group Meeting"
+    page-range: "68-78"
+    serial-number:
+        doi: "10.1145/3555819.3555857"
+
+cho2023:
+    type: article
+    title: "Exploiting copy engines for intra-node MPI collective communication"
+    author:
+        - "Cho, Joong-Yeon"
+        - "Seo, Pu-Rum"
+        - "Jin, Hyun-Wook"
+    date: 2023
+    parent:
+        type: periodical
+        title: "The Journal of Supercomputing"
+        volume: 79
+        issue: 16
+    page-range: "17962-17982"
+    serial-number:
+        doi: "10.1007/s11227-023-05340-x"
+
+peng2023:
+    type: article
+    title: "Optimizing MPI Collectives on Shared Memory Multi-Cores"
+    author:
+        - "Peng, Jintao"
+        - "Fang, Jianbin"
+        - "Liu, Jie"
+        - "Xie, Min"
+        - "Dai, Yi"
+        - "Yang, Bo"
+        - "Li, Shengguo"
+        - "Wang, Zheng"
+    date: 2023
+    parent:
+        type: proceedings
+        title: "Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis"
+    page-range: "1-15"
+    serial-number:
+        doi: "10.1145/3581784.3607074"
+
+utrera2026:
+    type: article
+    title: "Optimizing MPI collective operations for intra-node shared memory exploitation and oversubscription"
+    author:
+        - "Utrera, Gladys"
+        - "Bull, J. Mark"
+    date: 2026
+    parent:
+        type: periodical
+        title: "Parallel Computing"
+        volume: 129
+    page-range: "103207"
+    serial-number:
+        doi: "10.1016/j.parco.2026.103207"
+
+bhowmik2024:
+    type: article
+    title: "Harmonizing MPI-3 Shared Memory and C11/C++11: A Progressive Hybrid Approach to Parallel Computing"
+    author:
+        - "Bhowmik, Biswajit"
+        - "Kumar, Sunil"
+        - "Birla, Pawan"
+        - "Mishra, Himanshu"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "2024 International Conference on Communication, Control, and Intelligent Systems (CCIS)"
+    page-range: "1-6"
+    serial-number:
+        doi: "10.1109/ccis63231.2024.10932120"
+
+rocco2024:
+    type: article
+    title: "An overview of the Legio fault resilience framework for MPI applications"
+    author:
+        - "Rocco, Roberto"
+        - "Boella, Elisabetta"
+        - "Gregori, Daniele"
+        - "Palermo, Gianluca"
+    date: 2024
+    parent:
+        type: periodical
+        title: "Procedia Computer Science"
+        volume: 240
+    page-range: "61-69"
+    serial-number:
+        doi: "10.1016/j.procs.2024.07.009"
+
+rocco2025:
+    type: article
+    title: "To repair or not to repair: Assessing fault resilience in MPI stencil applications"
+    author:
+        - "Rocco, Roberto"
+        - "Boella, Elisabetta"
+        - "Gregori, Daniele"
+        - "Palermo, Gianluca"
+    date: 2025
+    parent:
+        type: periodical
+        title: "Journal of Parallel and Distributed Computing"
+        volume: 205
+    page-range: "105156"
+    serial-number:
+        doi: "10.1016/j.jpdc.2025.105156"
+
+zhai2023:
+    type: book
+    title: "Performance Analysis of Parallel Applications for HPC"
+    author:
+        - "Zhai, Jidong"
+        - "Jin, Yuyang"
+        - "Chen, Wenguang"
+        - "Zheng, Weimin"
+    date: 2023
+    serial-number:
+        doi: "10.1007/978-981-99-4366-1"
+
+dasilva2022:
+    type: article
+    title: "A Minimally Intrusive Approach for Automatic Assessment of Parallel Performance Scalability of Shared-Memory HPC Applications"
+    author:
+        - "da Silva, Vitor Ramos Gomes"
+        - "da Silva, Anderson Bráulio Nóbrega"
+        - "Valderrama, Carlos"
+        - "Manneback, Pierre"
+        - "Xavier-de-Souza, Samuel"
+    date: 2022
+    parent:
+        type: periodical
+        title: "Electronics"
+        volume: 11
+        issue: 5
+    page-range: "689"
+    serial-number:
+        doi: "10.3390/electronics11050689"
+
+castro2025:
+    type: article
+    title: "Performance Evaluation of Separate Chaining for Concurrent Hash Maps"
+    author:
+        - "Castro, Ana"
+        - "Areias, Miguel"
+        - "Rocha, Ricardo"
+    date: 2025
+    parent:
+        type: periodical
+        title: "Mathematics"
+        volume: 13
+        issue: 17
+    page-range: "2820"
+    serial-number:
+        doi: "10.3390/math13172820"
+
+mohamed2023:
+    type: article
+    title: "Performance aware shared memory hierarchy model for multicore processors"
+    author:
+        - "Mohamed, Ahmed M."
+        - "Mubark, Nada"
+        - "Zagloul, Saad"
+    date: 2023
+    parent:
+        type: periodical
+        title: "Scientific Reports"
+        volume: 13
+        issue: 1
+    page-range: "7313"
+    serial-number:
+        doi: "10.1038/s41598-023-34297-3"
+
+cui2023:
+    type: article
+    title: "DiffLex: A High-Performance, Memory-Efficient and NUMA-Aware Learned Index using Differentiated Management"
+    author:
+        - "Cui, Lixiao"
+        - "Yang, Kedi"
+        - "Li, Yusen"
+        - "Wang, Gang"
+        - "Liu, Xiaoguang"
+    date: 2023
+    parent:
+        type: proceedings
+        title: "Proceedings of the 52nd International Conference on Parallel Processing"
+    page-range: "62-71"
+    serial-number:
+        doi: "10.1145/3605573.3605590"
+
+denis2025:
+    type: article
+    title: "NBLFQ: A Lock-Free MPMC Queue Optimized for Low Contention"
+    author:
+        - "Denis, Alexandre"
+        - "Goedefroit, Charles"
+    date: 2025
+    parent:
+        type: proceedings
+        title: "2025 IEEE International Parallel and Distributed Processing Symposium (IPDPS)"
+    page-range: "962-973"
+    serial-number:
+        doi: "10.1109/ipdps64566.2025.00090"
+
+ren2024:
+    type: article
+    title: "BFQ, Multiqueue-Deadline, or Kyber? Performance Characterization of Linux Storage Schedulers in the NVMe Era"
+    author:
+        - "Ren, Zebin"
+        - "Doekemeijer, Krijn"
+        - "Tehrany, Nick"
+        - "Trivedi, Animesh"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "Proceedings of the 15th ACM/SPEC International Conference on Performance Engineering"
+    page-range: "154-165"
+    serial-number:
+        doi: "10.1145/3629526.3645053"
+
+doekemeijer2025:
+    type: article
+    title: "Does Linux Provide Performance Isolation for NVMe SSDs? Configuring cgroups for I/O Control in the NVMe Era"
+    author:
+        - "Doekemeijer, Krijn"
+        - "Ren, Zebin"
+        - "De Matteis, Tiziano"
+        - "Chandrasekaran, Balakrishnan"
+        - "Trivedi, Animesh"
+    date: 2025
+    parent:
+        type: proceedings
+        title: "2025 IEEE International Symposium on Workload Characterization (IISWC)"
+    page-range: "353-367"
+    serial-number:
+        doi: "10.1109/iiswc66894.2025.00037"
+
+haas2023:
+    type: article
+    title: "What Modern NVMe Storage Can Do, and How to Exploit it: High-Performance I/O for High-Performance Storage Engines"
+    author:
+        - "Haas, Gabriel"
+        - "Leis, Viktor"
+    date: 2023
+    parent:
+        type: periodical
+        title: "Proceedings of the VLDB Endowment"
+        volume: 16
+        issue: 9
+    page-range: "2090-2102"
+    serial-number:
+        doi: "10.14778/3598581.3598584"
+
+purandare2022:
+    type: article
+    title: "Analysis and workload characterization of the CERN EOS storage system"
+    author:
+        - "Purandare, Devashish R."
+        - "Bittman, Daniel"
+        - "Miller, Ethan L."
+    date: 2022
+    parent:
+        type: proceedings
+        title: "Proceedings of the Workshop on Challenges and Opportunities of Efficient and Performant Storage Systems"
+    page-range: "1-7"
+    serial-number:
+        doi: "10.1145/3503646.3524293"
+
+adegboyega2024:
+    type: article
+    title: "Cloud Storage Workload Characterization: An Approach with Time-Series Analysis"
+    author:
+        - "Adegboyega, Abiola"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "2024 IEEE 21st Consumer Communications &amp; Networking Conference (CCNC)"
+    page-range: "1090-1091"
+    serial-number:
+        doi: "10.1109/ccnc51664.2024.10454778"
+
+parast2025:
+    type: article
+    title: "Efficient security interface for high-performance Ceph storage systems"
+    author:
+        - "Parast, Fatemeh Khoda"
+        - "Damghani, Seyed Alireza"
+        - "Kelly, Brett"
+        - "Wang, Yang"
+        - "Kent, Kenneth B."
+    date: 2025
+    parent:
+        type: periodical
+        title: "Future Generation Computer Systems"
+        volume: 164
+    page-range: "107571"
+    serial-number:
+        doi: "10.1016/j.future.2024.107571"
+
+tosato2025:
+    type: article
+    title: "Seeking Cost-Optimal Infrastructure Size for Distributed Filesystems: A Ceph Case Study"
+    author:
+        - "Tosato, Niccolo"
+        - "Pasianotto, Isac"
+        - "Lot, Ruggero"
+        - "Cozzini, Stefano"
+    date: 2025
+    parent:
+        type: proceedings
+        title: "Proceedings of the SC '25 Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis"
+    page-range: "678-687"
+    serial-number:
+        doi: "10.1145/3731599.3767427"
+
+gan2024:
+    type: article
+    title: "Erasure Coding Based Optimization in Decentralized Distributed Storage Systems"
+    author:
+        - "Gan, Yiwei"
+        - "Huang, Zhijie"
+        - "Shi, Yulong"
+        - "Zhang, Xiao"
+        - "Zhao, Nannan"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "2024 International Conference on Networking, Architecture and Storage (NAS)"
+    page-range: "1-8"
+    serial-number:
+        doi: "10.1109/nas63802.2024.10781352"
+
+kim2024:
+    type: article
+    title: "Accelerating erasure coding by exploiting multiple repair paths in distributed storage systems"
+    author:
+        - "Kim, Chanki"
+        - "Chon, Kang-Wook"
+    date: 2024
+    parent:
+        type: periodical
+        title: "Cluster Computing"
+        volume: 27
+        issue: 6
+    page-range: "8621-8635"
+    serial-number:
+        doi: "10.1007/s10586-024-04438-y"
+
+latham2024:
+    type: article
+    title: "Initial Experiences with DAOS Object Storage on Aurora"
+    author:
+        - "Latham, Rob"
+        - "Ross, Robert B."
+        - "Carns, Philip"
+        - "Snyder, Shane"
+        - "Harms, Kevin"
+        - "Velusamy, Kaushik"
+        - "Coffman, Paul"
+        - "McPheeters, Gordon"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "SC24-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis"
+    page-range: "1304-1310"
+    serial-number:
+        doi: "10.1109/scw63240.2024.00171"
+
+astsatryan2026:
+    type: article
+    title: "Convergence of HPC and Cloud Storage Systems for Deep Learning Workflows: An Evaluation of LustreFS and S3-Compatible Object Storage"
+    author:
+        - "Astsatryan, Hrachya"
+        - "Dovrolis, Constantine"
+        - "Baghdasaryan, Hovhannes"
+    date: 2026
+    parent:
+        type: periodical
+        title: "IEEE Access"
+        volume: 14
+    page-range: "26345-26353"
+    serial-number:
+        doi: "10.1109/access.2026.3664218"
+
+rangaswami2022:
+    type: article
+    title: "FAB Storage for the Hybrid Cloud"
+    author:
+        - "Rangaswami, Raju"
+    date: 2022
+    parent:
+        type: proceedings
+        title: "2022 IEEE International Conference on Networking, Architecture and Storage (NAS)"
+    page-range: "1-8"
+    serial-number:
+        doi: "10.1109/nas55553.2022.9925329"
+
+hoseiny2025:
+    type: article
+    title: "Real-Time Interference-Aware CPU and I/O Capping Mechanism for Multi-Tenant Containers"
+    author:
+        - "HoseinyFarahabady, MohammadReza"
+        - "Zomaya, Albert Y."
+    date: 2025
+    parent:
+        type: proceedings
+        title: "2025 IEEE 18th International Conference on Cloud Computing (CLOUD)"
+    page-range: "308-317"
+    serial-number:
+        doi: "10.1109/cloud67622.2025.00039"
+
+zafar2024:
+    type: article
+    title: "STIGS: Spatio-Temporal Interference Graph Simulator for Self-Configurable Multi-Tenant Cloud Systems"
+    author:
+        - "Zafar, Iqra"
+        - "Adriano, Christian Medeiros"
+        - "Giese, Holger"
+    date: 2024
+    parent:
+        type: proceedings
+        title: "Companion of the 15th ACM/SPEC International Conference on Performance Engineering"
+    page-range: "52-56"
+    serial-number:
+        doi: "10.1145/3629527.3653664"
+
+parashar2022:
+    type: article
+    title: "Advancing Reproducibility in Parallel and Distributed Systems Research"
+    author:
+        - "Parashar, Manish"
+    date: 2022
+    parent:
+        type: periodical
+        title: "Computer"
+        volume: 55
+        issue: 5
+    page-range: "4-5"
+    serial-number:
+        doi: "10.1109/mc.2022.3158156"
+
+leboudec2022:
+    type: article
+    title: "Performance Evaluation"
+    author:
+        - "Le Boudec, Jean-Yves"
+    date: 2022
+    parent:
+        type: periodical
+        title: "ACM SIGMETRICS Performance Evaluation Review"
+        volume: 49
+        issue: 4
+    page-range: "20-23"
+    serial-number:
+        doi: "10.1145/3543146.3543151"
+
+pritchard2025:
+    type: article
+    title: "Formal definition and implementation of reproducibility tenets for computational workflows"
+    author:
+        - "Pritchard, Nicholas J."
+        - "Wicenec, Andreas"
+    date: 2025
+    parent:
+        type: periodical
+        title: "Future Generation Computer Systems"
+        volume: 166
+    page-range: "107684"
+    serial-number:
+        doi: "10.1016/j.future.2024.107684"
